@@ -1,0 +1,12 @@
+# VM-UP：監控程式用的 nflog（P2、P3 用）。載入：sudo nft -f configs/vm-up/mon.nft；移除：sudo nft delete table inet mon
+# 把進來的 PFCP 複製到 nflog group 6，再用 sudo python3 scripts/pfcp_monitor.py nflog:6 監看。
+# input hook 在 IPsec 解密之後，所以看得到明文；priority -10 比 n4guard 早，被白名單丟掉的封包也會記到。
+# queue-threshold 1 讓每個封包立刻送出（預設會累積，告警會延遲）。刻意不放進 /etc/nftables.d/，不會隨開機載入。
+table inet mon
+delete table inet mon
+table inet mon {
+  chain pfcp_rx {
+    type filter hook input priority -10; policy accept;
+    iifname != "lo" udp dport 8805 log group 6 queue-threshold 1
+  }
+}

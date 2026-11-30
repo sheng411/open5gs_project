@@ -1,11 +1,12 @@
-# VM-UP：/etc/nftables.d/n4guard.nft（P1）
-# 說明書 4.4 的初版，負責人：葉力誠。驗證後請更新本註解。
+# VM-UP：/etc/nftables.d/n4guard.nft（P1 來源白名單）
+# UPF 的 N4（UDP 8805）只收 SMF 192.168.56.10；N3（UDP 2152）只收 gNB 192.168.56.10。
+# 開頭的 table / delete table 讓同一個檔案可以重複載入而不會疊加規則。
 table inet n4guard
 delete table inet n4guard
 table inet n4guard {
   chain input {
     type filter hook input priority filter; policy accept;
-    iif lo accept                         # 本機 loopback 不檢查（見下方說明）
+    iif lo accept                         # 本機 loopback 不檢查
     udp dport 8805 ip saddr 192.168.56.10 counter accept
     udp dport 8805 limit rate 10/minute log prefix "N4-DENY " counter drop
     udp dport 8805 counter drop

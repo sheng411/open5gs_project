@@ -1,0 +1,17 @@
+# VM-CP：/etc/nftables.d/n4guard.nft（P1 來源白名單，反方向）
+# SMF 的 N4（UDP 8805）只收 UPF 192.168.56.20；gNB 的 N3（UDP 2152）只收 UPF 192.168.56.20。
+# iif lo accept 一定要有：4G 的 SGW-C（127.0.0.3）與 SGW-U（127.0.0.6）在 loopback 上也用 8805 / 2152。
+table inet n4guard
+delete table inet n4guard
+table inet n4guard {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iif lo accept
+    udp dport 8805 ip saddr 192.168.56.20 counter accept
+    udp dport 8805 limit rate 10/minute log prefix "N4-DENY " counter drop
+    udp dport 8805 counter drop
+    udp dport 2152 ip saddr 192.168.56.20 counter accept
+    udp dport 2152 limit rate 10/minute log prefix "N3-DENY " counter drop
+    udp dport 2152 counter drop
+  }
+}

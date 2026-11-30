@@ -2,7 +2,7 @@
 # 檢查 VM-CP / VM-UP 是否在 P0 狀態（依 hostname 判斷是哪一台）。用法：bash p0_check.sh
 ok(){ printf '  [OK]   %s\n' "$1"; }; ng(){ printf '  [FAIL] %s\n' "$1"; FAIL=1; }
 chk(){ if eval "$2" >/dev/null 2>&1; then ok "$1"; else ng "$1"; fi; }
-E=~/open5gs/install/etc/open5gs
+E=/home/user/open5gs/install/etc/open5gs
 case "$(hostname)" in
 upf)
   echo "== VM-UP"
@@ -13,7 +13,7 @@ upf)
   chk "GTP-U 綁在 192.168.56.20:2152"    "sudo ss -lunp | grep -q '192.168.56.20:2152'"
   chk "ip_forward = 1"                   "[ \"\$(sysctl -n net.ipv4.ip_forward)\" = 1 ]"
   chk "NAT 表 upfnat 已載入"             "sudo nft list table ip upfnat"
-  chk "PFCP 已關聯（log 最後一筆）"       "grep -E 'PFCP (de-)?associated' $E/../../var/log/open5gs/upf.log | tail -1 | grep -q ' associated'"
+  chk "PFCP 已關聯（log 最後一筆）"       "grep -aE 'PFCP (de-)?associated' $E/../../var/log/open5gs/upf.log | tail -1 | grep -q ' associated'"
   chk "ping VM-CP"                       "ping -c1 -W2 192.168.56.10"
   chk "上網（N6）"                        "ping -c1 -W3 8.8.8.8" ;;
 cp)

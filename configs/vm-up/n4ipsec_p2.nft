@@ -1,0 +1,12 @@
+# VM-UP：/etc/nftables.d/n4ipsec.nft（P2，由 deploy/p2.sh 安裝）
+# VM-UP 的 IPsec 只負責回應（auto=add），沒有 SA 時 kernel 不會擋明文，所以這裡補上：
+# 來自 SMF / gNB（192.168.56.10）的 PFCP，沒經過 IPsec 解密的一律丟掉（fail-closed）。
+table inet n4ipsec
+delete table inet n4ipsec
+table inet n4ipsec {
+  chain input {
+    type filter hook input priority -5; policy accept;
+    ip saddr 192.168.56.10 udp dport 8805 meta ipsec missing limit rate 10/minute log prefix "N4-NOIPSEC " counter drop
+    ip saddr 192.168.56.10 udp dport 8805 meta ipsec missing counter drop
+  }
+}
