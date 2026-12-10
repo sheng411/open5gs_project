@@ -1,0 +1,4 @@
+type  1 Heartbeat     n= 26  mean=1.124 ms  p50=0.882  p95=2.475
+type 50 Establishment n= 20  mean=1.375 ms  p50=1.299  p95=2.308
+type 52 Modification  n= 40  mean=0.935 ms  p50=0.850  p95=1.701
+type 54 Deletion      n= 20  mean=1.188 ms  p50=0.975  p95=2.656
