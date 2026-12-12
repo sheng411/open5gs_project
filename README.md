@@ -12,6 +12,14 @@ NTHU 115-1 Next Generation Mobile Networks　第 4 組（林祐陞、葉力誠�
 | P3 | + IPsec 也保護 N3（GTP-U） | `deploy/p3.sh` |
 | 全程 | PFCP 監控程式（統計、未授權來源告警、Session Deletion 告警） | `scripts/pfcp_monitor.py` |
 
+## 分工
+
+| 組員 | 負責 |
+|---|---|
+| 林祐陞 | 環境拆分與 P0、P1 白名單、P2/P3 fail-closed IPsec、PFCP 監控程式、部署腳本（`deploy/`）、功能驗證、量測腳本與 P0～P3 量測、repo 與文件 |
+| 高銘佑 | VM 部署（匯入 VM、用 `deploy/` 把 P0 帶到 P3）、Demo 影片錄製、期末簡報（Project_Group4） |
+| 葉力誠 | 上台報告、報告後的書面報告（Report_Group4） |
+
 功能驗證結果見 [`docs/verify.md`](docs/verify.md)；量測方法見 `group4_量測指南.pdf`（雲端硬碟）與 [`docs/measure.md`](docs/measure.md)。
 
 ## 拓撲
